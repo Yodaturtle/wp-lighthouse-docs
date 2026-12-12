@@ -23,7 +23,7 @@ description: ""
 - Install themes per site (own ones from the repository or from WordPress.org), activate, update and delete them
 - Upload with one click: upload only, update the testing sites, or release and update everywhere
 - The release of a version can be withdrawn
-- Quick search (Ctrl+K) for sites, plugins, WordPress users and areas
+- Quick search (Ctrl+K) for sites, plugins, WordPress users, areas, single settings and the accounts of the instance
 - One menu **Actions** above every list: what is possible for the selection and for the whole list
 - **Bundles:** named sets of plugins from the own repository and from WordPress.org, brought to sites with one click
 - **Sources:** fetch plugins of the repository from an address and, if wanted, compare them daily
@@ -61,7 +61,7 @@ description: ""
 - If wanted, in addition: known vulnerabilities of the plugins from WordPress.org from the open database WPVulnerability, per plugin and version
 - Coupling of instances in one direction with a fixed scope; sites and repository as separate accesses with a key each; plugins exist only once and are used through the coupling
 - Bulk actions for several sites: scan (inventory, updates and security in one step), install updates, update WordPress, delete inactive plugins
-- Fix findings: protective switches of the connector (file editor, XML-RPC, user list, author query, application passwords), security headers, install pending updates, delete inactive plugins
+- Fix findings: protective switches of the connector (file editor, XML-RPC, user list, author query, application passwords, AI functions of WordPress), security headers, install pending updates, delete inactive plugins
 - Backend sign-in with a one-time token or a signed sign-in ticket, always with the person's own WordPress account
 - Backend, editor and preview of a site embedded in Lighthouse (beta)
 - Change the settings of WordPress (General, Writing, Reading, Discussion, Media, Permalinks, Privacy) and of prepared plugins centrally, with a comparison before saving

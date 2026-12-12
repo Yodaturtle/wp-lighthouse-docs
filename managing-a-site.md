@@ -85,7 +85,7 @@ The menu item **Users** lays the WordPress accounts of all sites on top of each 
 
 ## Files of the site
 
-The **Files** tab of a site opens its WordPress folder: folders and files with size, time of change and permissions, a path bar, search. A click opens a folder; text files up to 1 MB open in a plain editor, everything else is downloaded. **Upload** puts files into the open folder (an existing file only after a confirmation), **New folder** creates one, **Delete** removes files and – after a confirmation, with their content – folders.
+The **Files** tab of a site opens its WordPress folder: folders and files with size, time of change and permissions, a path bar, search. A symbol in front of the name tells folders, links and the kinds of files apart (program code, images, text, archives). In a subfolder the first row “..” leads one level up. While a folder is read, a grey layer with an hourglass lies over the list. A click opens a folder; text files up to 1 MB open in a plain editor, everything else is downloaded. **Upload** puts files into the open folder (an existing file only after a confirmation), **New folder** creates one, **Delete** removes files and – after a confirmation, with their content – folders.
 
 ![The files of a site](images/site-files.png)
 

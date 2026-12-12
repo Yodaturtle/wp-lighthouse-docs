@@ -7,7 +7,7 @@ description: "The title bar holds a search field for sites, plugins (installed o
 
 ## Quick search
 
-The title bar holds a search field for sites, plugins (installed ones and those of the own repository with its archive), WordPress users and the areas of the application including the tabs of the settings. Lighthouse does not store users: an entry “search in users” opens the user list with the search word, and what that list has already read in the open window is found by the search by name. **Ctrl+K** (⌘K) leads into it from anywhere as long as no dialog is open; arrow keys and Enter choose, Escape empties the field and closes the list.
+The title bar holds a search field for sites, plugins (installed ones and those of the own repository with its archive), WordPress users and the areas of the application including the tabs of the settings. For system administrators it also finds single settings by their label – the tab opens, the field comes into view, is marked for a moment and gets the focus – and the accounts of the instance, whose dialog opens right away (1.1 and later). Lighthouse does not store WordPress users: an entry “search in users” opens the user list with the search word, and what that list has already read in the open window is found by the search by name. **Ctrl+K** (⌘K) leads into it from anywhere as long as no dialog is open; arrow keys and Enter choose, Escape empties the field and closes the list.
 
 ## Messages
 

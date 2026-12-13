@@ -56,4 +56,4 @@ Lighthouse consists of two parts:
 
 ![Overview of a Lighthouse instance](images/overview.png)
 
-This manual describes WP Lighthouse 1.4.0 with the WP Lighthouse Connector 1.2.0. The screenshots show a local demonstration environment with example data.
+This manual describes WP Lighthouse 1.5.0 with the WP Lighthouse Connector 1.2.0. The screenshots show a local demonstration environment with example data.

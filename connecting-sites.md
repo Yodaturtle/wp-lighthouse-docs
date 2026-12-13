@@ -147,7 +147,7 @@ Plugins that close the REST API to visitors who are not signed in would cut Ligh
 
 ## Updates in the plugin list of WordPress
 
-Plugins from the repository show their updates in the normal plugin list of the site as well; an administrator of the site can install them there as usual. Offered is the newest version the channel of the site allows. The connector fetches the package from Lighthouse only when the update starts, and checks size, checksum and signature. For these plugins only Lighthouse counts; updates from WordPress.org are hidden. The display can be switched off in the settings of the connector (locally or from Lighthouse).
+Plugins from the repository show their updates in the normal plugin list of the site as well, own themes in the theme updates (from connector 1.3.0 and Lighthouse 1.6.0 on); an administrator of the site can install them there as usual. An update of the active theme started there does not get the automatic rollback of Lighthouse. Offered is the newest version the channel of the site allows. The connector fetches the package from Lighthouse only when the update starts, and checks size, checksum and signature. For these plugins and themes only Lighthouse counts; updates from WordPress.org are hidden. The display can be switched off in the settings of the connector (locally or from Lighthouse).
 
 The connector can be shut down on a site at once by setting `define( 'LIGHTHOUSE_CONNECTOR_DISABLED', true );` in `wp-config.php` or by deactivating the plugin.
 

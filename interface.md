@@ -44,7 +44,7 @@ The activity log records who did what on a site in WordPress – for sites that 
 - **Retention:** in Lighthouse 365 days, to be set under **Settings → Retention** (also “Permanent”); on the site 30 days, to be set in the tab **Retention** of the connector.
 - **No IP addresses**, no content of comments, no files.
 
-**Rules** (**Settings → Email**, system administrators) decide what of the activity becomes a notification. Everything is recorded either way.
+**Rules** decide what of the activity becomes a notification. Everything is recorded either way. They stand under **Activity → Rules** and for system administrators also under **Settings → Email**.
 
 ![Rules for notifications on activity](images/settings-activity-rules.png)
 
@@ -54,6 +54,8 @@ The activity log records who did what on a site in WordPress – for sites that 
 - **Sessions from Lighthouse** can be left out.
 - **Delivery:** at once with an e-mail, as a notification only, or as a daily summary by e-mail at a chosen hour. More than ten hits of a rule at once become one notification.
 - **Recipients:** the recipients of the notifications (with those of the groups), or own addresses.
+- **Belongs to:** a rule is central (system administrators) or belongs to a site group. Whoever manages a site group sees and maintains its rules, and only those; such a rule covers the whole group or single sites of it, and without own addresses it goes to the recipients of the group. A site that moves to another group drops out of the rule.
+- **Sites of coupled instances:** rules also cover the sites of another instance shown here, as far as its access allows managing them. The entries stay in the owning instance; this instance only notes how far it has read them, every two minutes with the synchronisation. The first look only notes where the log stands. The owning instance notifies with its own rules as before.
 
 Through the interface: `GET /api/sites/{id}/activity` and `GET /api/activity` (`q`, `cat`, `actor`, `site`, `days`, `limit`, `offset`), `POST /api/sites/{id}/activity/fetch`, `GET /api/sites/{id}/activity/{entry}/diff`, `GET /api/activity.csv`, the rules under `/api/activity/rules`.
 

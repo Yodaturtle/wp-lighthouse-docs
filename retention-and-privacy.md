@@ -23,3 +23,15 @@ The menu item **Privacy** (system administrators only) collects the privacy repo
 - **Transition:** plugins without a structured report and sites with an older connector are still recognised by a tab: a tab counts as a report when its key is `privacy` or it is labelled “DSGVO”, “Datenschutz”, “Privacy” or “GDPR” and it only displays (fields `info`, read-only `rows`, actions). A tab of such a name with settings – the privacy page of WordPress, for example – does not count. Fields whose key ends in `_markdown` count as an export copy and do not appear.
 - **Requirement:** the site gives Lighthouse the permission “Settings”. An instance thus sees exactly what it also sees in the settings of the site.
 - **Currency:** **Refresh** (chosen sites) and **Refresh all** run as a job. In addition Lighthouse reads the reports once a day in the background, sites in polling mode with their next poll. The state read last is stored; the reports describe kinds of data, not people.
+
+## Privacy report of a site
+
+The tab **GDPR** of a site (right “Manage” on the site) gives the complete report of one website, for a privacy statement or a question from an auditor, without looking at the site itself:
+
+![Privacy report of a site](images/site-gdpr.png)
+
+- **Website:** name, address, versions of WordPress, PHP and database, web server, language, time zone, active theme, number of plugins and user accounts, management through Lighthouse.
+- **Settings that matter for privacy:** open registration with its default role, users per role (counts only), comments with their conditions and number, avatars (Gravatar), emojis from the WordPress server, visibility for search engines, the privacy page, the REST API for visitors.
+- **Extensions:** all plugins, must-use plugins, drop-ins and themes with version, maker, state, source (WordPress.org, own repository, other) and whether the plugin hands out a privacy report; a click shows its purpose and website, and its report if there is one. Plugins without a report are listed separately in the export, as to be checked.
+- **Exports:** **Report as PDF** and **Markdown** put everything in one document: the site, its settings and extensions, then the overview of transfers and the privacy reports of the plugins. **Read again** reads the reports of the plugins anew.
+- **Requirement:** makers, must-use plugins, drop-ins and settings come with connector 1.4.0 or later; with an older connector the report says what is missing. The reports of the plugins need the permission “Settings”; without it the report contains the inventory and names the reason.

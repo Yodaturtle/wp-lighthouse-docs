@@ -18,7 +18,8 @@ description: ""
 - File browser for the WordPress folder of a site: view, download, upload, delete, edit text (a permission of its own, off at first)
 - Fetch the folder of an installed plugin or theme of a site as a ZIP
 - Site Health of every site in Lighthouse, keyword check of the front page, ignore single updates
-- Notifications at the bell: what Lighthouse finds, what was changed directly on a site and – when switched on – the e-mails of the sites that are switched off
+- Activity log per site and for all sites: who signed in and what was changed in WordPress – content, media, users, settings, plugins and themes –, the changed text on request, export as a table (a permission of its own, off at first)
+- Notifications at the bell: what Lighthouse finds, what rules pick out of the activity of the sites and – when switched on – the e-mails of the sites that are switched off
 - Successors for plugins: one job puts the new plugin in the place of the old one on the sites
 - Install themes per site (own ones from the repository or from WordPress.org), activate, update and delete them
 - Upload with one click: upload only, update the testing sites, or release and update everywhere

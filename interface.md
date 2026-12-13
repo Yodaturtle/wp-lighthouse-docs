@@ -20,15 +20,42 @@ The **bell** in the title bar collects what Lighthouse has to tell. The number s
 ![Notifications](images/notifications.png)
 
 - **What appears:** failed jobs, automatic updates, outages, new security findings and advisories – regardless of whether an e-mail is sent about them as well –, plus the two kinds below.
-- **Changes made directly on the site** (connector 0.42 and later): the connector notes what happens in the backend of the site or through WP-CLI without Lighthouse having triggered it: plugins and themes installed, activated, deactivated, updated or deleted, updates of WordPress, new and removed administrators. What a command from Lighthouse does is not noted. The notes come with the next report of the site; who made the change is told only to an instance with the permission “Users”.
+- **Activity on the sites:** what the activity log of a site records becomes a notification where a rule picks it out (see “Activity log” below). The rule “Plugins, themes, WordPress and users” comes with the installation; it replaces the former switch for changes made directly on a site.
 - **E-mails of the sites:** see “Report stopped e-mails to Lighthouse” under the functions of the connector. Such notifications go only to the primary instance of the site.
 - **Who sees them:** notifications of a site are seen by accounts with access to its site group; likewise jobs that concern only sites of one group. All others are seen by system administrators only.
-- **By e-mail as well:** under **Settings → Email** it can be chosen per kind whether it also goes to the recipients; “Changes made directly on a site” and “Reported emails of the sites” are off there at first.
+- **By e-mail as well:** under **Settings → Email** it can be chosen per kind whether it also goes to the recipients; “Reported emails of the sites” is off there at first. Activity follows its rules.
 - **Recipients per group:** in the dialog of a group (**Settings → Site groups**), “Also send notifications to” takes further addresses. They receive the same kinds as the general recipients, but only what concerns sites of this group: for jobs only their parts, for vulnerability advisories only those that hit one of their sites.
 - **What comes from the site is text:** names, subject and content of a message of the site are limited, stored and shown as plain text, and only inserted as a value into fixed sentences. Every message counts once, even if the site repeats it; messages from the time before the pairing are discarded.
 - **Retention:** 90 days, to be set under **Settings → Retention**; on the site the connector keeps its notes as long as its log.
 
 Through the interface: `GET /api/notifications` (with `?site=` for one site) returns `items`, `unread` and `seen`; `POST /api/notifications/seen` with `{"id": …}` remembers up to where the account has seen them.
+
+## Activity log
+
+The activity log records who did what on a site in WordPress – for sites that other people look after as well. **History → Activity** of a site (right “Manage”) shows it, **Activity → Site activity** shows all sites the own account manages, with a filter by site. Search, area, user and period are filtered on the server; **Export** writes the filtered list as a table (CSV). A click opens an entry with all its details.
+
+![Activity of a site](images/site-activity.png)
+
+- **What is recorded** (connector 1.5.0 and later): sign-ins and sign-outs, failed sign-ins of existing accounts (counted per quarter of an hour), links for a new password; pages, posts and every other type of content (also the elements of page builders and templates) created, changed, published, moved to the trash or deleted, with the changed items – title, content, status, address, author, template, featured image and the names of changed fields –, categories, tags and menus; media uploaded, changed or deleted with file name, type and size; moderation of comments; accounts created, changed (e-mail address, name, password), deleted and their roles; application passwords; settings with the old and new value for the settings of WordPress, only the name for other settings, saves of the Customizer and widgets; plugins, themes and WordPress; files saved in the file editor; exports, imports and privacy requests.
+- **Who and how:** every entry names the WordPress account and the way: backend, REST API, XML-RPC, WP-CLI, schedule, application password or Lighthouse. A backend session opened from Lighthouse also names the person in Lighthouse.
+- **Changed texts:** the connector keeps a comparison of the changed passages on the site. Lighthouse does not store it; **Show changed text** fetches it when it is opened (permission “Content” needed). “Text only” leaves out markup and shortcodes.
+- **Requirement:** the permission **Activity** of the site, off at first. The site owner decides, because sign-ins are personal data; the connector records nothing as long as no connection holds the permission. What Lighthouse does itself is not recorded (it is in the jobs and the audit log). Without the permission, changes of plugins, themes, WordPress and administrators still come with the report, as before.
+- **How it arrives:** the site keeps the entries in a table of its own and tells Lighthouse within seconds that something is new; Lighthouse then fetches them with a signed command. Each report names the newest entry as well, so nothing is lost when the site cannot reach Lighthouse. **Fetch now** fetches at once. Entries the site no longer had when they were fetched leave a note of the gap.
+- **Retention:** in Lighthouse 365 days, to be set under **Settings → Retention** (also “Permanent”); on the site 30 days, to be set in the tab **Retention** of the connector.
+- **No IP addresses**, no content of comments, no files.
+
+**Rules** (**Settings → Email**, system administrators) decide what of the activity becomes a notification. Everything is recorded either way.
+
+![Rules for notifications on activity](images/settings-activity-rules.png)
+
+- **Sites:** all, some site groups or single sites.
+- **Areas:** sign-in, content, media, comments, users, settings, plugins and themes, WordPress, files, tools; without a choice all of them.
+- **WordPress users:** optional, only these or all but these – for example “all sign-ins of the account admin”. Names can be chosen from the accounts known from the activity or typed.
+- **Sessions from Lighthouse** can be left out.
+- **Delivery:** at once with an e-mail, as a notification only, or as a daily summary by e-mail at a chosen hour. More than ten hits of a rule at once become one notification.
+- **Recipients:** the recipients of the notifications (with those of the groups), or own addresses.
+
+Through the interface: `GET /api/sites/{id}/activity` and `GET /api/activity` (`q`, `cat`, `actor`, `site`, `days`, `limit`, `offset`), `POST /api/sites/{id}/activity/fetch`, `GET /api/sites/{id}/activity/{entry}/diff`, `GET /api/activity.csv`, the rules under `/api/activity/rules`.
 
 ## Hiding
 

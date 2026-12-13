@@ -78,6 +78,7 @@ Whoever does not set up the site personally passes on the finished connector ins
 | Staging copies | Create and delete staging copies |
 | Files | Read, change and delete the files of the WordPress folder (off at first; see “Files of the site”) |
 | Back up and restore | Fetch the database and the files of the site as a backup and replace them by a backup (off at first; see “Backups of the site” and “Restoring”). Lighthouse grants both only together (connector keys `backup` and `restore`). |
+| Activity | Read the activity log of the site: sign-ins and changes with the account that made them (connector 1.5.0 and later, off at first; see “Activity log”). Changed texts in addition need “Content and media”. |
 
 For the sign-in as Lighthouse user: the only way in is the one-time link from Lighthouse, not a password, an application password or “Lost your password”. A session lasts 8 hours at most and ends at once when the permission is withdrawn. Lighthouse and the connector log who signed in. Who may use “Open backend” is decided in Lighthouse, as before, by the group right “Backend sign-in”.
 

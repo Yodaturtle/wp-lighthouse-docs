@@ -1,11 +1,11 @@
 ---
 title: "Retention and privacy"
-description: "The tab Settings → Retention collects all periods: audit log (365 days by default), notifications (90 days), fetched archives (7 days), backups of the sites …"
+description: "The tab Settings → Retention collects all periods: audit log (365 days by default), notifications (90 days), activity of the sites (365 days), fetched archiv…"
 ---
 
 # Retention and privacy
 
-The tab **Settings → Retention** collects all periods: audit log (365 days by default), notifications (90 days), fetched archives (7 days), backups of the sites (30 days), finished jobs (180 days) and the history (730 days: closed periods of the versions of plugins, themes, WordPress and PHP, and fixed security findings), each 1 to 3650 days or “Permanent”; then nothing is deleted by itself, and the report says so. The period of the mail log (90 days) is there as well; the form **Email** only displays it. Lighthouse deletes what is older at start and every ten minutes after that; expired sessions are removed as well. The first start after an update from a version without periods removes older entries.
+The tab **Settings → Retention** collects all periods: audit log (365 days by default), notifications (90 days), activity of the sites (365 days), fetched archives (7 days), backups of the sites (30 days), finished jobs (180 days) and the history (730 days: closed periods of the versions of plugins, themes, WordPress and PHP, and fixed security findings), each 1 to 3650 days or “Permanent”; then nothing is deleted by itself, and the report says so. The period of the mail log (90 days) is there as well; the form **Email** only displays it. Lighthouse deletes what is older at start and every ten minutes after that; expired sessions are removed as well. The first start after an update from a version without periods removes older entries.
 
 ![Retention periods](images/settings-retention.png)
 
@@ -13,7 +13,7 @@ The tab **Settings → Retention** collects all periods: audit log (365 days by 
 
 ![The privacy report of the instance](images/privacy-report.png)
 
-The connector brings the same report in the same structure for the data on the site (tab **Privacy report** in WordPress; in Lighthouse it is shown by the privacy tab of the connector in the settings of the site, which Lighthouse builds from the structured report). In the privacy tab of a plugin in the settings of a site, **Export as PDF** exports the report of this plugin, **All plugins of the site as PDF** the reports of all plugins of the site in one document. The connector keeps its log and the notes about the backend sign-in for 90 days, to be set in the tab **Retention**. When the connector is deleted in WordPress, it removes everything it created: keys, settings, log and the technical users.
+The connector brings the same report in the same structure for the data on the site (tab **Privacy report** in WordPress; in Lighthouse it is shown by the privacy tab of the connector in the settings of the site, which Lighthouse builds from the structured report). In the privacy tab of a plugin in the settings of a site, **Export as PDF** exports the report of this plugin, **All plugins of the site as PDF** the reports of all plugins of the site in one document. The connector keeps its log and the notes about the backend sign-in for 90 days and the activity of the site for 30 days, both to be set in the tab **Retention**. When the connector is deleted in WordPress, it removes everything it created: keys, settings, log and the technical users.
 
 ## Privacy (all sites)
 

@@ -14,7 +14,7 @@ description: ""
 - History per plugin and per site: which version of plugins, themes, WordPress and PHP ran from when to when
 - Security findings that were fixed stay visible with time and reason
 - An archive in the own repository for plugins that are no longer in use
-- Backups of the sites in Lighthouse: the database as SQL and all files as two ZIP archives, per site with a schedule, a number to keep and AES-256 encryption under a password of the site; they can be restored without Lighthouse, also with the plugin “WP Lighthouse Restore” (a permission of its own, off at first)
+- Backups of the sites in Lighthouse, incremental: only changed files and tables travel, every content is stored once, and every backup is complete on its own; handed out as two ZIP archives (database as SQL, all files), per site with a schedule, a number to keep, encryption under a password of the site and regular checks; they can be restored without Lighthouse, also with the plugin “WP Lighthouse Restore” (a permission of its own, off at first)
 - File browser for the WordPress folder of a site: view, download, upload, delete, edit text (a permission of its own, off at first)
 - Fetch the folder of an installed plugin or theme of a site as a ZIP
 - Site Health of every site in Lighthouse, keyword check of the front page, ignore single updates

@@ -57,7 +57,7 @@ Outgoing connections: HTTPS to the paired sites, to `api.wordpress.org` and to c
 
 To be backed up:
 
-- the data directory (database `lighthouse.db` and the folders `packages`, `docs` and `backups` with the backups of the sites; `fetched` and `tmp` are dispensable),
+- the data directory (database `lighthouse.db` and the folders `packages`, `docs` and `backup-pools` with the backups of the sites; `fetched`, `tmp` and `backup-work` are dispensable). The lists of the backups lie in the pools, what they hold in the database: both belong together,
 - the key directory (`instance.key`, `app.key`, `installed`) – keep it apart and protected,
 - the emergency key from the setup – outside the server.
 

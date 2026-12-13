@@ -57,11 +57,11 @@ Outgoing connections: HTTPS to the paired sites, to `api.wordpress.org` and to c
 
 To be backed up:
 
-- the data directory (database `lighthouse.db` and the folders `packages`, `docs` and `backup-pools` with the backups of the sites; `fetched`, `tmp` and `backup-work` are dispensable). The lists of the backups lie in the pools, what they hold in the database: both belong together,
+- the data directory (database `lighthouse.db` and the folders `packages`, `docs` and `backup-pools` with the backups of the sites; `fetched`, `tmp` and `backup-work` are dispensable). The lists of the backups lie in the pools, what they hold in the database: both belong together. For backups on a storage the contents lie there; the lists, the index of the contents and the keys stay in Lighthouse, so the storage alone does not replace this backup,
 - the key directory (`instance.key`, `app.key`, `installed`) – keep it apart and protected,
 - the emergency key from the setup – outside the server.
 
-Without `app.key` stored secrets (the client secret of the sign-in, for example) can no longer be decrypted. If `instance.key` is lost, the sites have to be moved over with the emergency key or paired again.
+Without `app.key` stored secrets (the client secret of the sign-in, the access data of storages, the keys of encrypted backups) can no longer be decrypted. If `instance.key` is lost, the sites have to be moved over with the emergency key or paired again.
 
 ## Login log for fail2ban
 

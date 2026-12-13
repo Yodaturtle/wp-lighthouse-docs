@@ -13,12 +13,14 @@ The menu item **Backups** (for accounts with the right “Manage” on at least 
 
 - **Upload backup** (system administrators): a backup without a site chosen beforehand. Lighthouse reads from `lighthouse-backup.json` which site it is of and assigns it to the site with this address; if that site is not here, the backup stands under “No site” and can be restored onto every site with the permission. An encrypted backup asks for its password. If the same backup (same checksums of both archives) is already with the site, the upload is discarded and the existing one named – also without the password, because the checksums stand unencrypted in the file.
 - **Download restore plugin** first explains in a dialog what the plugin “WP Lighthouse Restore” is for and how it is installed (see below); **Download plugin** in the dialog supplies it. The same button is in the “Backups” tab of every site. The plugin is available in Lighthouse only; the connector does not offer it.
-- Tab **Settings:** per site schedule, number to keep and encryption; edit several sites at once, fields with differing values stay on “Leave unchanged”. The same dialog opens in the Backups tab of a site under **Settings**.
+- Tab **Settings:** per site schedule, number to keep, encryption and storage place; edit several sites at once, fields with differing values stay on “Leave unchanged”. The same dialog opens in the Backups tab of a site under **Settings**.
+- Tab **Storages** (for accounts with the right “Manage” on at least one group): the storages of the managed groups, see below.
 
 ## Backup settings per site
 
 - **Schedule:** “Schedule of the group” (default), “Own schedule” (daily or on one weekday, hour in server time) or “Off”. A site with an own schedule or “Off” drops out of the run of the group; its own run is a job “Scheduled backup: &lt;site&gt;”. Here, too, a slot that was missed by more than three hours is skipped.
 - **Keep per site:** number of complete backups; 0 takes the value of the group, and if that has none either, the period alone decides.
+- **Storage place:** “As group” (default: the storage chosen for the group, otherwise Lighthouse), “Lighthouse” or one of the storages that are available to the site – central ones and those of its group.
 - **Encryption:** every site has a password of its own, created by Lighthouse (six groups of five characters without characters that are easily mixed up, about 147 bits). **Show** and **Change** (an own password of 12 characters or more, or **Regenerate**) require a freshly confirmed sign-in and are in the audit log. It is stored encrypted with the key of the instance (AES-256-GCM, like other secrets). **Settings → General → Backups of new sites: Encrypt** (on by default) sets whether new sites back up encrypted; existing sites keep their setting.
 
 ## Encrypted backups
@@ -55,8 +57,6 @@ How it works:
 - **Retention:** 30 days, to be set under **Settings → Retention** (“Backups of the sites”, also “Permanent”). The backups contain all data of the site; the privacy report lists them as a category of their own. Archives put together for a download or a restore lie in `backup-work` of the data directory and are removed 20 minutes after their last use. Downloading, checking and deleting require a freshly confirmed sign-in and are in the audit log.
 
 - **On a schedule:** under **Settings → Site groups** a group gets “Scheduled backups”: daily or on one weekday at an hour (server time). At that time Lighthouse creates a job that backs up every site of the group that grants the permission – own sites as well as those of coupled instances. If Lighthouse was out of operation for more than three hours at that time, the run is skipped until the next one. “Keep per site” limits the number of complete backups of a site; 0 lets the period alone decide. Failed backups appear in the notifications like every failed job.
-
-Not included yet: external storage targets (planned).
 
 ## WP Lighthouse Restore (plugin)
 

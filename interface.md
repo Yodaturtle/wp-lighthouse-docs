@@ -23,10 +23,10 @@ The **bell** in the title bar collects what Lighthouse has to tell. The number s
 - **Activity on the sites:** what the activity log of a site records becomes a notification where a rule picks it out (see “Activity log” below). The rule “Plugins, themes, WordPress and users” comes with the installation; it replaces the former switch for changes made directly on a site.
 - **E-mails of the sites:** see “Report stopped e-mails to Lighthouse” under the functions of the connector. Such notifications go only to the primary instance of the site.
 - **Who sees them:** notifications of a site are seen by accounts with access to its site group; likewise jobs that concern only sites of one group. All others are seen by system administrators only.
-- **By e-mail as well:** under **Settings → Email** it can be chosen per kind whether it also goes to the recipients; “Reported emails of the sites” is off there at first. Activity follows its rules.
+- **By e-mail as well:** under **Settings → Notifications → Events** it can be chosen per kind whether it also goes to the recipients; “Reported emails of the sites” is off there at first. Activity follows its rules.
 - **Recipients per group:** in the dialog of a group (**Settings → Site groups**), “Also send notifications to” takes further addresses. They receive the same kinds as the general recipients, but only what concerns sites of this group: for jobs only their parts, for vulnerability advisories only those that hit one of their sites.
 - **What comes from the site is text:** names, subject and content of a message of the site are limited, stored and shown as plain text, and only inserted as a value into fixed sentences. Every message counts once, even if the site repeats it; messages from the time before the pairing are discarded.
-- **Retention:** 90 days, to be set under **Settings → Retention**; on the site the connector keeps its notes as long as its log.
+- **Retention:** 90 days, to be set under **Settings → Data → Retention**; on the site the connector keeps its notes as long as its log.
 
 Through the interface: `GET /api/notifications` (with `?site=` for one site) returns `items`, `unread` and `seen`; `POST /api/notifications/seen` with `{"id": …}` remembers up to where the account has seen them.
 
@@ -41,10 +41,10 @@ The activity log records who did what on a site in WordPress – for sites that 
 - **Changed texts:** the connector keeps a comparison of the changed passages on the site. Lighthouse does not store it; **Show changed text** fetches it when it is opened (permission “Content” needed). “Text only” leaves out markup and shortcodes.
 - **Requirement:** the permission **Activity** of the site, off at first. The site owner decides, because sign-ins are personal data; the connector records nothing as long as no connection holds the permission. What Lighthouse does itself is not recorded (it is in the jobs and the audit log). Without the permission, changes of plugins, themes, WordPress and administrators still come with the report, as before.
 - **How it arrives:** the site keeps the entries in a table of its own and tells Lighthouse within seconds that something is new; Lighthouse then fetches them with a signed command. Each report names the newest entry as well, so nothing is lost when the site cannot reach Lighthouse. **Fetch now** fetches at once. Entries the site no longer had when they were fetched leave a note of the gap.
-- **Retention:** in Lighthouse 365 days, to be set under **Settings → Retention** (also “Permanent”); on the site 30 days, to be set in the tab **Retention** of the connector.
+- **Retention:** in Lighthouse 365 days, to be set under **Settings → Data → Retention** (also “Permanent”); on the site 30 days, to be set in the tab **Retention** of the connector.
 - **No IP addresses**, no content of comments, no files.
 
-**Rules** decide what of the activity becomes a notification. Everything is recorded either way. They stand under **Activity → Rules** and for system administrators also under **Settings → Email**.
+**Rules** decide what of the activity becomes a notification. Everything is recorded either way. They stand under **Activity → Rules** and for system administrators also under **Settings → Notifications → Rules**.
 
 ![Rules for notifications on activity](images/settings-activity-rules.png)
 
@@ -88,15 +88,39 @@ Failed parts of a job can be repeated or **discarded** when the fault was settle
 
 ## Customizing the overview
 
-**Overview → Customize** sets per account which key figures appear in which order, whether the list of sites shows the sites that need action or all sites, and whether the current and the last jobs are shown. Besides the seven preset key figures there are also sites with updates, connector not reporting, website not reachable, certificate expiring and running jobs to choose from. The switch above the list of sites remembers the last choice. “Default” restores the presets.
+**Overview → Customize** sets per account what the overview shows, in three tabs:
 
-**Charts** (can be switched off under Customize, where it is also set how many stand side by side: automatically by width, or 2 to 6): state of the sites as a ring (fine, updates pending, disturbed, not connected), parts of jobs done and failed in the last 14 days, WordPress and PHP versions, the sites with the most pending updates, the slowest answers and – for sites with the right “Manage” – the space of their backups. Bars lead to the site concerned. Only what the own account sees is counted.
+- **Key figures:** which figures appear in which order. Besides the seven preset ones there are also sites with updates, connector not reporting, website not reachable, certificate expiring, replaced plugins still installed, sites without a current backup and running jobs to choose from.
+- **Charts:** which charts appear in which order, and how many stand side by side (automatically by width, or 2 to 6).
+- **Sections:** the order of key figures, charts, current jobs, list of sites and last jobs, each of which can be hidden; and whether the list of sites shows the sites that need action or all sites.
+
+The switch above the list of sites remembers the last choice. “Default” restores the presets. The choice is kept per account.
+
+![Customizing the overview](images/overview-customize.png)
+
+**Charts:** state of the sites as a ring (fine, updates pending, disturbed, not connected), parts of jobs done and failed in the last 14 days, open security findings by severity, activity on the sites in the last 14 days (sites with the right “Manage”), WordPress and PHP versions, the sites with the most pending updates and with the most security findings, the slowest answers and – for sites with the right “Manage” – the space of their backups. To be switched on as well: certificates that end first, connector versions, sites per group and the plugins found on most sites. Bars lead to the site or plugin concerned. Only what the own account sees is counted; a chart without figures is left out.
+
+## The settings
+
+The settings of the instance (system administrators) have seven tabs; tabs with several parts show them in a second row:
+
+- **General:** Instance (name, public address, default language, confirmation before sensitive actions, emergency stop), Checks (reachability, inventory, daily security check, sites worked on at the same time), Backups (when a backup counts as current, encryption for new sites), Vulnerability advisories.
+- **Sign-in & accounts:** Sign-in (single sign-on, permissions by group) and Accounts (the accounts of Lighthouse).
+- **Site groups.**
+- **Notifications:** Email (sending), Events (recipients and which events also go out by e-mail), Rules (activity on the sites).
+- **Connections:** Other instances, Gateways, Storages.
+- **Data:** Retention and GDPR.
+- **System:** Status and Instance key.
+
+![Settings, tab General, part Checks](images/settings-checks.png)
+
+Settings that belong to an area are also found there, with the same fields: the checks and the vulnerability advisories under **Security → Settings**, the defaults for backups under **Backups → Settings**, the storages under **Backups → Storages** and the rules under **Activity → Rules**. The quick search finds every single setting and opens its part.
 
 ## Language
 
 Lighthouse is available in English and German.
 
-- **Language of the instance:** it is chosen at setup and can be changed under **Settings → General** (“Default language”). The sign-in page, e-mails, the privacy report and its exports, the instructions in the backups and everything Lighthouse stores as finished text (progress messages, for example) appear in it. The setup itself starts in the language of the browser.
+- **Language of the instance:** it is chosen at setup and can be changed under **Settings → General → Instance** (“Default language”). The sign-in page, e-mails, the privacy report and its exports, the instructions in the backups and everything Lighthouse stores as finished text (progress messages, for example) appear in it. The setup itself starts in the language of the browser.
 - **Own language:** every account can choose another language at the bottom of the sidebar, or follow the instance. This applies to the interface, to messages and error texts, to CSV exports and to the file names of downloaded backups. The choice is stored with the account and also in the local storage of the browser, so that the interface already appears in the right language while loading.
 - **Audit log and jobs** are stored by Lighthouse as a reference to the text and shown to every person in their language.
 - **Plugins:** WP Lighthouse Connector and WP Lighthouse Restore have English source texts and a German translation; they follow the language of the WordPress site or of the signed-in WordPress account. What the connector reports to Lighthouse comes in the language of the site.

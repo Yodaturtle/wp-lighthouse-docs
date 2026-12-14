@@ -1,11 +1,11 @@
 ---
 title: "E-mail"
-description: "Everything about sending is under Settings → Email. Lighthouse has three operating modes:"
+description: "Everything about sending is under Settings → Notifications → Email. Lighthouse has three operating modes:"
 ---
 
 # E-mail
 
-Everything about sending is under **Settings → Email**. Lighthouse has three operating modes:
+Everything about sending is under **Settings → Notifications → Email**. Lighthouse has three operating modes:
 
 ![Mail settings](images/settings-mail.png)
 

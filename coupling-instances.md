@@ -7,7 +7,7 @@ description: "Two Lighthouse instances stay independent. A coupling always works
 
 Two Lighthouse instances stay independent. A coupling always works in **one direction**: one instance accesses the other and sees there what its access grants. For the opposite direction a second coupling with an access of its own is set up.
 
-**Sites and repository are separate.** The access to the sites and the access to the repository each have a key of their own and stand under **Settings → Other instances** in lists of their own: *Coupled instances*, *Access for other instances*, *Coupled repositories*, *Access for other repositories*. Every entry can be removed on its own without touching the other; a key that gets lost opens only its part.
+**Sites and repository are separate.** The access to the sites and the access to the repository each have a key of their own and stand under **Settings → Connections → Other instances** in lists of their own: *Coupled instances*, *Access for other instances*, *Coupled repositories*, *Access for other repositories*. Every entry can be removed on its own without touching the other; a key that gets lost opens only its part.
 
 ![Coupling with other instances](images/settings-coupling.png)
 

@@ -38,7 +38,7 @@ description: ""
 - Delete own plugins (in the dialog, with a confirmed sign-in): removes the plugin, its versions and documents from the repository; copies installed on sites stay. The connector cannot be deleted
 - Files can be dropped wherever they belong: plugin ZIPs on the list of the repository, in the dialog of an own plugin as a new version (only a package of this plugin is accepted), on the Documents tab as a document, images and files in the media library of a site
 - Channels **Testing** and **Stable**: new versions reach Stable sites only after their release
-- Distribution and updates run as jobs with a result per site (Activity → History); a check after the update with automatic rollback
+- Distribution and updates run as jobs with a result per site (Activity → Jobs); a check after the update with automatic rollback
 - Actions run in the background: the status right in the row, running jobs can be opened again from the sidebar at any time
 - A queue on the site: the connector confirms changing commands at once, works through them itself and reports the result afterwards, even when the connection breaks in between
 - Every site and every own plugin has its own view; installing works in both directions: plugin → choose sites, or site → choose plugin

@@ -28,7 +28,7 @@ After too many failed attempts the sign-in waits: 30 seconds at first, twice as 
 
 ## Single sign-on (OpenID Connect)
 
-Under **Settings → Sign-in** a provider is connected. There are three profiles to choose from; each asks only for what it needs and names below it the values and steps to enter at the provider.
+Under **Settings → Sign-in & accounts → Sign-in** a provider is connected. There are three profiles to choose from; each asks only for what it needs and names below it the values and steps to enter at the provider.
 
 ![Settings of the single sign-on](images/settings-signin.png)
 

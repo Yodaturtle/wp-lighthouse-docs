@@ -105,7 +105,7 @@ In the tabs **Plugins** and **Themes** of a site, **ZIP** fetches the folder as 
 
 - **Procedure:** the site builds the archive once in its temporary folder (random name, 20,000 files and 512 MB at most, links stay out), Lighthouse reads it in pieces of 768 KB with one signed command each and has it deleted afterwards; an archive left behind is removed by the site after an hour. So the upload limit of PHP plays no role, and a piece that gets lost on the way is simply read again.
 - **Check:** size (600 MB at most) and SHA-256 have to match what the site named beforehand, and the file has to open as a ZIP; otherwise it is discarded. Lighthouse never unpacks the archive and hands it out only as a file to save.
-- **Retention:** 7 days, to be set under **Settings → Retention** (“Fetched archives”). Whoever may manage the site may download; every download is in the audit log.
+- **Retention:** 7 days, to be set under **Settings → Data → Retention** (“Fetched archives”). Whoever may manage the site may download; every download is in the audit log.
 
 Through the interface: `POST /api/jobs` with `"action": "code.pack"` and `"file"` (plugin) or `"theme"`, then `GET /api/jobs/{id}/files` and `GET /api/job-items/{item_id}/file`.
 

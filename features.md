@@ -6,20 +6,20 @@ description: ""
 # Features
 
 - Sites in site groups, pairing through a one-time pairing package with a comparison of fingerprints
-- Set and change the permissions per site from Lighthouse; they can be locked on the site
-- One site on several Lighthouse instances: separate keys, permissions and technical users per instance, one primary instance; the settings of the connector can be locked in WordPress
+- Set and change the modules per site or for several sites at once from Lighthouse; they can be locked on the site
+- One site on several Lighthouse instances: separate keys, modules and technical users per instance, one primary instance; the settings of the connector can be locked in WordPress
 - Inventory per site: WordPress, PHP, plugins, themes, pending updates
-- A view per site as a dashboard: key figures that lead to their place, cards for state, system, backup, protection, connection and permissions, and what happened last
+- A view per site as a dashboard: key figures that lead to their place, cards for state, system, backup, protection, connection and modules, and what happened last
 - Search on every site over all settings of WordPress, the connector and the plugins, and over the areas and functions of the site
 - History per plugin and per site: which version of plugins, themes, WordPress and PHP ran from when to when
 - Security findings that were fixed stay visible with time and reason
 - An archive in the own repository for plugins that are no longer in use
-- Backups of the sites in Lighthouse, incremental: only changed files and tables travel, every content is stored once, and every backup is complete on its own; handed out as two ZIP archives (database as SQL, all files), per site with a schedule, a number to keep, encryption under a password of the site and regular checks; they can be restored without Lighthouse, also with the plugin “WP Lighthouse Restore” (a permission of its own, off at first)
+- Backups of the sites in Lighthouse, incremental: only changed files and tables travel, every content is stored once, and every backup is complete on its own; handed out as two ZIP archives (database as SQL, all files), per site with a schedule, a number to keep, encryption under a password of the site and regular checks; they can be restored without Lighthouse, also with the plugin “WP Lighthouse Restore” (a module of its own, off at first)
 - Staging copy of a site on the same webspace, and its transfer back to the site: files only, or files and database, with a backup first
-- File browser for the WordPress folder of a site: view, download, upload, delete, edit text (a permission of its own, off at first)
+- File browser for the WordPress folder of a site: view, download, upload, delete, edit text (a module of its own, off at first)
 - Fetch the folder of an installed plugin or theme of a site as a ZIP
 - Site Health of every site in Lighthouse, keyword check of the front page, ignore single updates
-- Activity log per site and for all sites: who signed in and what was changed in WordPress – content, media, users, settings, plugins and themes –, the changed text on request, export as a table (a permission of its own, off at first)
+- Activity log per site and for all sites: who signed in and what was changed in WordPress – content, media, users, settings, plugins and themes –, the changed text on request, export as a table (a module of its own, off at first)
 - Notifications at the bell: what Lighthouse finds, what rules pick out of the activity of the sites and – when switched on – the e-mails of the sites that are switched off
 - Successors for plugins: one job puts the new plugin in the place of the old one on the sites
 - Install themes per site (own ones from the repository or from WordPress.org), activate, update and delete them
@@ -55,7 +55,7 @@ description: ""
 - Notifications by e-mail through SMTP or through Microsoft 365 (app registration in Entra, without the password of a mailbox)
 - Search plugins on WordPress.org and install them on selected sites
 - Plugin overview: which plugin runs on which site in which version
-- Security findings per site and for all sites together: about 30 checks in three levels, with meaning and recommendation, evaluated anew every day
+- Security findings per site and for all sites together: about 30 checks in three levels, with meaning and recommendation, evaluated anew every day; the security check and the vulnerability matching can each be switched off for the instance, a site group or a single site
 - File check on the site (WordPress core against the official checksums, program files in the upload folder) and a check from outside (for example a debug log readable by the public, a copy of wp-config.php)
 - Findings of the file check name the files and the way they were checked; exceptions per file for one site or for all
 - A decision per finding: risk accepted, not relevant or – for checks that cannot be made automatically – confirmed manually; an e-mail for new findings of the level High

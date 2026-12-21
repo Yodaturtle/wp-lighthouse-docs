@@ -12,11 +12,11 @@ Lighthouse is a full remote administration: whoever may install plugins can run 
 - Every command is signed with the instance key (Ed25519), bound to one site, valid only briefly and usable only once. The connector answers nothing that is not validly signed.
 - Every package in the repository is signed. The connector checks size, checksum and signature before the installation and loads packages only from the paired instance.
 - The key lies in a file, apart from the database. During setup an **emergency key** is created in addition, which is not stored on the server. Only with it can sites be moved to a new instance key.
-- What Lighthouse may do on a site (the **permissions**) is stored on the site. By pairing, the site hands the decision to Lighthouse: it sets the permissions with the pairing package and can change them later. In the connector this can be limited to the site with **Changeable only here**.
-- Accounts created centrally have no rights at all without an explicit mapping. Security-relevant actions (releases, permissions of the sites, sign-in settings, accounts) require that the sign-in was confirmed shortly before. For a central account this happens in a window of its own; what was entered in the open form stays.
+- What Lighthouse may do on a site (the **modules**) is stored on the site. By pairing, the site hands the decision to Lighthouse: it sets the modules with the pairing package and can change them later. In the connector this can be limited to the site with **Changeable only here**.
+- Accounts created centrally have no rights at all without an explicit mapping. Security-relevant actions (releases, modules of the sites, sign-in settings, accounts) require that the sign-in was confirmed shortly before. For a central account this happens in a window of its own; what was entered in the open form stays.
 - Passkeys are bound to the address of the instance and are therefore immune to imitated sign-in pages. Only the public key lies on the server.
 - The connector changes WordPress settings only on a signed command, and uses neither application passwords nor XML-RPC.
-- The backend of a site can be embedded in Lighthouse (permission “Embed backend”, beta). The site allows this only to the paired instance, and the session is valid only in its window. The frame cannot redirect the Lighthouse window, and the interface loads nothing in frames except the sites with this permission.
+- The backend of a site can be embedded in Lighthouse (module “Embed backend”, beta). The site allows this only to the paired instance, and the session is valid only in its window. The frame cannot redirect the Lighthouse window, and the interface loads nothing in frames except the sites with this module.
 
 ## When a site is taken over
 

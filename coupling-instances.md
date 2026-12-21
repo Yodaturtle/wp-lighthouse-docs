@@ -31,8 +31,8 @@ Used is only what both sides say: the access sets the scope, the accessing insta
 **Sites**
 
 - Coupled sites are marked with the name of their instance and are synchronised every two minutes.
-- The permissions of a coupled site are set only by its own instance. The embedded backend exists only there.
-- Every action is passed on to the owning instance and planned and carried out there; its rules apply (channels, permissions of the site) and the scope of the access. In addition the rights of the user in the own instance apply. The owning instance logs user and access.
+- The modules of a coupled site are set only by its own instance. The embedded backend exists only there.
+- Every action is passed on to the owning instance and planned and carried out there; its rules apply (channels, modules of the site) and the scope of the access. In addition the rights of the user in the own instance apply. The owning instance logs user and access.
 - Sites are administered (edited, paired again, removed) only in their own instance.
 - Coupled sites are not passed on to third instances.
 

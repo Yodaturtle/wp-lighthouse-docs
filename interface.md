@@ -104,7 +104,7 @@ The switch above the list of sites remembers the last choice. “Default” rest
 
 The settings of the instance (system administrators) have seven tabs; tabs with several parts show them in a second row:
 
-- **General:** Instance (name, public address, default language, confirmation before sensitive actions, emergency stop), Checks (reachability, inventory, daily security check, sites worked on at the same time), Backups (when a backup counts as current, encryption for new sites), Vulnerability advisories.
+- **General:** Instance (name, public address, default language, confirmation before sensitive actions, second factor required for local accounts, emergency stop), Checks (reachability, inventory, daily security check, sites worked on at the same time), Backups (when a backup counts as current, encryption for new sites), Vulnerability advisories.
 - **Sign-in & accounts:** Sign-in (single sign-on, permissions by group) and Accounts (the accounts of Lighthouse).
 - **Site groups.**
 - **Notifications:** Email (sending), Events (recipients and which events also go out by e-mail), Rules (activity on the sites).
